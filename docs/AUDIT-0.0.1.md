@@ -448,6 +448,12 @@ in-tree analyser.
 
 ## 12. Commit
 
-Recorded after commit; see the final line of this section in the repository
-history. Branch: `arena/dbbda062-twilight-s-os`, `make verify` green at the
-committed tree.
+Git commit: **`47b507a799983335a145dff912b6d3e91a3b76e1`**
+("Twilight OS 0.0.1: foundation audit and boot verification")
+Branch: `arena/dbbda062-twilight-s-os`, branched from `f1b58fb` of `main`.
+
+`make verify` was re-run on the committed tree and exited 0 with all gates green
+(86 checks / 0 failures, `AUDIT: PASS`, two `BOOT TEST: PASS`,
+`NEGATIVE BOOT TEST: PASS`, `REPRODUCIBLE`). The transcript of that run is
+`docs/evidence/verify.log`, and the raw serial logs are
+`docs/evidence/boot-{disk,iso,negative}.log`.
