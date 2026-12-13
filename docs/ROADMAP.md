@@ -30,20 +30,92 @@ networking, graphics output, GUI, assistant subsystems.
 
 Goal: the kernel stops being a banner and starts responding.
 
-* GDT + TSS with a dedicated IST stack for double faults (Limine's GDT is not
-  ours to keep).
-* IDT with exception handlers; `panic` upgraded to dump registers and a stack
-  trace through the frame-pointer chain.
-* 8259 PIC remap to vectors 32–47 and a PIT-driven tick at 100 Hz; then
-  interrupts enabled for the first time (`sti`), which is the first point at
-  which `-mno-red-zone` and interrupt-safe locking actually matter.
-* A monotonic uptime counter and a `sleep`-style busy wait replacing raw spin
-  limits in driver code.
-* Tests: exception injection from the guest (e.g. deliberate `int3`, divide by
-  zero) asserted from the serial log; a host-side test for the tick arithmetic.
+Reconciled with the approved architecture review
+(`docs/reviews/0.0.2-architecture-review.md`, frozen at revision `ff8ad9a` plus
+the value-vs-address correction).
 
-Exit criteria: a boot log showing ≥ 100 ticks with interrupts on, a handled
-divide-by-zero that panics cleanly with a useful register dump, and no warnings.
+### GDT / TSS / IST
+
+* Kernel GDT: 7 descriptors (null, kernel code/data, reserved user code/data,
+  TSS low/high), fixed selectors `0x00/0x08/0x10/0x18/0x20/0x28/0x30`. Limine's
+  GDT is replaced, not extended: it has no TSS slot.
+* TSS with `iomap_base == sizeof(tss)` (no I/O bitmap).
+* **Three IST stacks**, 8 KiB each, `aligned(16)`:
+  * IST1 `g_stack_df` — vector 8 `#DF`
+  * IST2 `g_stack_nmi` — vector 2 `#NMI`
+  * IST3 `g_stack_mc` — vector 18 `#MC`
+* The `#DF` bait stack and the frame-test scratch stack are **test builds only**
+  and are compiled out of shipping builds.
+
+### IDT and exceptions
+
+* 256 gates, all `0x8E` interrupt gates, DPL 0. Vectors 48-255 point at a default
+  handler that **panics naming the vector** — unclaimed vectors never return.
+* Exception handlers with a register-dumping `panic`: all 15 GPRs, vector and
+  name, error code, decoded `#PF` bits, `CR2`, `RIP`/`CS`/`RFLAGS`/`RSP`/`SS`,
+  and decoded `RFLAGS` (`IF`, `IOPL`, `VM`, `RF`).
+* Error-code vectors 8, 10, 11, 12, 13, 14, 17, 21, 29, 30 handled by per-vector
+  stubs; all others get a synthetic zero so the frame is uniform.
+* `panic` is re-entrancy safe (idempotent; second entry writes one fixed string
+  with no formatting; third halts silently).
+
+### Double-fault diagnostics — restrictions
+
+* `#DF` runs on IST1, so its frame is on a **different stack from the one that
+  failed**. `frame->rsp` is the *only* surviving record of the failing stack.
+* The panic printer **must not dereference `frame->rsp`** when reporting a `#DF`:
+  it prints the value, never a raw stack walk. The memory it names is, by
+  definition, the memory that was exhausted or corrupted.
+* `frame->rsp` holds the **interrupted `RSP` as a value**, not the address of the
+  field and not necessarily 16-byte aligned. Tests compare values, never
+  addresses (`&frame->rsp == frame->rsp` is false and must never be asserted).
+* The frame is built at `align_down(working RSP)` per Intel SDM Vol. 3A §6.14.2,
+  on IST and non-IST entries alike.
+
+### PIC / PIT / timer
+
+* 8259 remap to vectors 32-47 (chosen so an APIC later needs no IDT change), all
+  IRQs masked until the timer is ready.
+* Single EOI funnel (`irq_eoi`); no handler writes `0x20`/`0xA0` directly.
+* Spurious IRQ7/IRQ15 detection via the in-service register (OCW3), including the
+  asymmetric case: a spurious IRQ15 still needs a **master** EOI.
+* PIT channel 0, mode 2, divisor 11932 for 100 Hz (99.9987 Hz). Frequency is
+  **nominal**: this milestone has no independent time source, so no absolute-time
+  claim is made or tested.
+* Tick counter (`timer_ticks`), monotonic, lock-free (64-bit aligned load on
+  x86-64).
+* Interrupts are enabled (`sti`) only after the banner and PIC/PIT init; the idle
+  loop becomes `sti; hlt` instead of 0.0.1's `cli; hlt` busy-spin.
+
+### Testing
+
+* **Eight QEMU boots** under `make verify`: `boot`, `boot-iso`, `boot-negative`,
+  `test-exception-3`, `test-exception-0`, `test-exception-14`, `test-timer`,
+  `test-double-fault`, plus `test-frame` as the assembly frame probe.
+  `make test-exceptions` is an **aggregate wrapper** over the three exception
+  boots — they cannot share one boot, because each ends in `panic`, which halts.
+* Host unit tests grow from 86 to ~136 checks: GDT/TSS/IDT encodings, error-code
+  table parity with the assembly, PIC sequence and spurious logic, EOI funnel,
+  PIT divisor, tick arithmetic, stack watermark, `irq_save`/`restore`, and the
+  static stub checks (push order, push count, teardown, no `sti`, no writes to
+  `frame->rsp`/`frame->ss`).
+* Assembly frame probe asserts **CPU-saved values** against known sentinels, with
+  a deliberately unaligned original `RSP` (non-IST) and visibly distinct IST
+  addresses (IST), plus full `iretq` GPR restoration.
+
+### Exit criteria
+
+A boot log that demonstrates, in one run each:
+
+1. `RFLAGS.IF=1` printed, ≥ 100 ticks elapsed, zero spurious interrupts.
+2. `#BP`, `#DE` and `#PF` each reported with the correct vector name, a complete
+   register dump, `cr2` for `#PF`, and a clean `system halted` — across three
+   separate boots.
+3. `#DF` on IST1 with the interrupted `RSP` reported as a value, no triple fault,
+   and the serial log complete.
+4. `FRAME TEST: PASS`, covering both entry paths and `iretq` restoration.
+5. `make verify` green: 8 boots, `AUDIT: PASS`, ≥ 130 host checks,
+   `REPRODUCIBLE`, zero warnings.
 
 ## 0.0.3 — Physical memory manager
 
