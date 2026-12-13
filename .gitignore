@@ -1,0 +1,10 @@
+# Build products
+/build/
+/kernel/bin/
+
+# Host tool cache (QEMU, OVMF, pycdlib, musl sources) - provisioned, not vendored
+/.tools/
+
+# Python bytecode
+__pycache__/
+*.pyc

@@ -1,0 +1,66 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[01;01H[01;01H[01;01Hl[01;02Hi[01;03Hm[01;04Hi[01;05Hn[01;06He[01;07H:[01;08H [01;09HL[01;10Ho[01;11Ha[01;12Hd[01;13Hi[01;14Hn[01;15Hg[01;16H [01;17He[01;18Hx[01;19He[01;20Hc[01;21Hu[01;22Ht[01;23Ha[01;24Hb[01;25Hl[01;26He[01;27H [01;28H`[01;29Hb[01;30Ho[01;31Ho[01;32Ht[01;33H([01;34H)[01;35H:[01;36H/[01;37Hb[01;38Ho[01;39Ho[01;40Ht[01;41H/[01;42Ht[01;43Hw[01;44Hi[01;45Hl[01;46Hi[01;47Hg[01;48Hh[01;49Ht[01;50H.[01;51He[01;52Hl[01;53Hf[01;54H`[01;55H.[01;56H.[01;57H.[01;58H[01;01H[02;01Hl[02;02Hi[02;03Hm[02;04Hi[02;05Hn[02;06He[02;07H:[02;08H [02;09HP[02;10Hh[02;11Hy[02;12Hs[02;13Hi[02;14Hc[02;15Ha[02;16Hl[02;17H [02;18Hb[02;19Ha[02;20Hs[02;21He[02;22H:[02;23H [02;24H [02;25H [02;26H0[02;27Hx[02;28H1[02;29Hf[02;30He[02;31H0[02;32H5[02;33H0[02;34H0[02;35H0[02;36H[02;01H[03;01Hl[03;02Hi[03;03Hm[03;04Hi[03;05Hn[03;06He[03;07H:[03;08H [03;09HV[03;10Hi[03;11Hr[03;12Ht[03;13Hu[03;14Ha[03;15Hl[03;16H [03;17Hb[03;18Ha[03;19Hs[03;20He[03;21H:[03;22H [03;23H [03;24H [03;25H [03;26H0[03;27Hx[03;28Hf[03;29Hf[03;30Hf[03;31Hf[03;32Hf[03;33Hf[03;34Hf[03;35Hf[03;36H8[03;37H0[03;38H0[03;39H0[03;40H0[03;41H0[03;42H0[03;43H0[03;44H[03;01H[04;01Hl[04;02Hi[04;03Hm[04;04Hi[04;05Hn[04;06He[04;07H:[04;08H [04;09HS[04;10Hl[04;11Hi[04;12Hd[04;13He[04;14H:[04;15H [04;16H [04;17H [04;18H [04;19H [04;20H [04;21H [04;22H [04;23H [04;24H [04;25H [04;26H0[04;27Hx[04;28H0[04;29H[04;01H[05;01Hl[05;02Hi[05;03Hm[05;04Hi[05;05Hn[05;06He[05;07H:[05;08H [05;09HE[05;10HL[05;11HF[05;12H [05;13He[05;14Hn[05;15Ht[05;16Hr[05;17Hy[05;18H [05;19Hp[05;20Ho[05;21Hi[05;22Hn[05;23Ht[05;24H:[05;25H [05;26H0[05;27Hx[05;28Hf[05;29Hf[05;30Hf[05;31Hf[05;32Hf[05;33Hf[05;34Hf[05;35Hf[05;36H8[05;37H0[05;38H0[05;39H0[05;40H1[05;41H0[05;42H0[05;43H0[05;44H[05;01H[06;01Hl[06;02Hi[06;03Hm[06;04Hi[06;05Hn[06;06He[06;07H:[06;08H [06;09HB[06;10Ha[06;11Hs[06;12He[06;13H [06;14Hr[06;15He[06;16Hv[06;17Hi[06;18Hs[06;19Hi[06;20Ho[06;21Hn[06;22H:[06;23H [06;24H [06;25H [06;26H6[06;27H[06;01H[07;01Hl[07;02Hi[07;03Hm[07;04Hi[07;05Hn[07;06He[07;07H:[07;08H [07;09HR[07;10He[07;11Hq[07;12Hu[07;13He[07;14Hs[07;15Ht[07;16Hs[07;17H [07;18Hc[07;19Ho[07;20Hu[07;21Hn[07;22Ht[07;23H:[07;24H [07;25H [07;26H5[07;27H[07;01H[08;01Hl[08;02Hi[08;03Hm[08;04Hi[08;05Hn[08;06He[08;07H:[08;08H [08;09HT[08;10Ho[08;11Hp[08;12H [08;13Ho[08;14Hf[08;15H [08;16HH[08;17HH[08;18HD[08;19HM[08;20H:[08;21H [08;22H [08;23H [08;24H [08;25H [08;26H0[08;27Hx[08;28H4[08;29H0[08;30H0[08;31H0[08;32H0[08;33H0[08;34H0[08;35H0[08;36H[08;01H[09;01H
+[BOOT  ] Twilight OS 0.0.1 kernel entry reached
+[BOOT  ] serial console online (COM1, 115200 8N1)
+[ info ] Limine base revision 6 accepted by bootloader
+[ info ] registered base revision: 6
+[ info ] bootloader: Limine 12.9.6
+[ info ] firmware type: 2
+[ info ] HHDM offset: 0xffff800000000000
+[ info ] memory map: 36 entries
+[ info ] framebuffer: 1280x800 32 bpp (RGB)
+[ info ] memmap[0] base=0x0 length=0xa0000 type=usable
+[ info ] memmap[1] base=0x100000 length=0x700000 type=usable
+[ info ] memmap[2] base=0x800000 length=0x8000 type=acpi-nvs
+[ info ] memmap[3] base=0x808000 length=0x3000 type=usable
+[ info ] memmap[4] base=0x80b000 length=0x1000 type=acpi-nvs
+[ info ] memmap[5] base=0x80c000 length=0x5000 type=usable
+[ info ] memmap[6] base=0x811000 length=0xef000 type=acpi-nvs
+[ info ] memmap[7] base=0x900000 length=0xe80000 type=bootloader-reclaimable
+[ info ] memmap[8] base=0x1780000 length=0x188a0000 type=usable
+[ info ] memmap[9] base=0x1a020000 length=0x4c000 type=bootloader-reclaimable
+[ info ] memmap[10] base=0x1a06c000 length=0x1b00000 type=usable
+[ info ] memmap[11] base=0x1bb6c000 length=0x20000 type=bootloader-reclaimable
+[ info ] memmap[12] base=0x1bb8c000 length=0x1000 type=usable
+[ info ] memmap[13] base=0x1bb8d000 length=0x8000 type=bootloader-reclaimable
+[ info ] memmap[14] base=0x1bb95000 length=0x24f7000 type=usable
+[ info ] memmap[15] base=0x1e08c000 length=0x9b5000 type=bootloader-reclaimable
+[ info ] memmap[16] base=0x1ea41000 length=0xc1000 type=reserved-mapped
+[ info ] memmap[17] base=0x1eb02000 length=0x9eb000 type=bootloader-reclaimable
+[ info ] memmap[18] base=0x1f4ed000 length=0x200000 type=reserved-mapped
+[ info ] memmap[19] base=0x1f6ed000 length=0x80000 type=reserved
+[ info ] memmap[20] base=0x1f76d000 length=0x12000 type=acpi-reclaimable
+[ info ] memmap[21] base=0x1f77f000 length=0x80000 type=acpi-nvs
+[ info ] memmap[22] base=0x1f7ff000 length=0x606000 type=bootloader-reclaimable
+[ info ] memmap[23] base=0x1fe05000 length=0x5000 type=executable-and-modules
+[ info ] memmap[24] base=0x1fe0a000 length=0x3b000 type=bootloader-reclaimable
+[ info ] memmap[25] base=0x1fe45000 length=0x1000 type=usable
+[ info ] memmap[26] base=0x1fe46000 length=0x6a000 type=bootloader-reclaimable
+[ info ] memmap[27] base=0x1feb0000 length=0x4000 type=reserved
+[ info ] memmap[28] base=0x1feb4000 length=0x2000 type=acpi-nvs
+[ info ] memmap[29] base=0x1feb6000 length=0x3e000 type=bootloader-reclaimable
+[ info ] memmap[30] base=0x1fef4000 length=0x84000 type=reserved-mapped
+[ info ] memmap[31] base=0x1ff78000 length=0x88000 type=acpi-nvs
+[ info ] memmap[32] base=0x80000000 length=0x3e8000 type=framebuffer
+[ info ] memmap[33] base=0xe0000000 length=0x10000000 type=reserved
+[ info ] memmap[34] base=0xffc00000 length=0x400000 type=reserved
+[ info ] memmap[35] base=0xfd00000000 length=0x300000000 type=reserved
+
+==========================================================
+  TWILIGHT OS 0.0.1 (First Light)
+  x86-64 | UEFI | Limine boot protocol (base revision 6)
+==========================================================
+  bootloader : Limine 12.9.6
+  firmware   : EFI64
+  hhdm       : 0xffff800000000000
+  memmap     : 36 entries, 9 usable regions
+  usable RAM : 464 MiB across 9 regions (top of RAM 510 MiB)
+  framebuffer: 1280x800 32 bpp (reserved for milestone 2)
+----------------------------------------------------------
+  serial console initialised
+  boot information validated
+  memory map retrieved
+  TWILIGHT OS 0.0.1: BOOT OK
+----------------------------------------------------------
+[BOOT  ] entering idle loop; interrupts remain disabled
